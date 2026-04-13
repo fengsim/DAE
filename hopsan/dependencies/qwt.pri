@@ -3,9 +3,10 @@ dbg_ext =
 win32:CONFIG(debug, debug|release):dbg_ext = d
 
 # Set hompath and libname for local install
-qwt_home = /usr
+qwt_home = $$PWD/tools/qwt
 qwt_lib = $${qwt_home}/lib
-libname = qwt-qt5
+message("qwt_home:"$${qwt_lib})
+libname = qwt
 
 defineTest(have_local_qwt) {
   exists($${qwt_lib}) {
@@ -39,7 +40,7 @@ defineTest(have_qwt) {
 have_local_qwt() {
   #QMAKEFEATURES *= $${qwt_home}/features
   #CONFIG += qwt
-  INCLUDEPATH *= $${qwt_home}/include/qwt
+  INCLUDEPATH *= $${qwt_home}/include/
   LIBS *= -L$${qwt_lib} -l$${libname}$${dbg_ext}
   macx {
     # TODO: I am unable to get RPATH to work on osx, so ugly copying the dylib. file for now
