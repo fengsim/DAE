@@ -5,8 +5,13 @@
 # It is better to use ubuntu20.04 with qt5.12.
 # For ubuntu22.04, you should use qt5.15.
 # Since the libqwt-qt5-dev in ubuntu 22.04 use qt5.15, there will be a version problem for qt5.12.
+# the above problem for qwt is solver, i have compile a qwt in dependencies/tools/qwt/ for qt5.12.10
 
 sudo apt -y install libmarkdown2-dev libqwt-qt5-dev libhdf5-dev p7zip-full libmsgpack-dev libzmq3-dev libtclap-dev
+
+cd ../fmi-library/
+./install
+cd ../hopsan
 
 7za x CompgenModels.7z -o/$PWD/
 7za x Models.7z -o/$PWD/
